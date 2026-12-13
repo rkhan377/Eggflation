@@ -1,0 +1,227 @@
+{
+  "generatedAt": "placeholder",
+  "preview": true,
+  "series": [
+    {
+      "id": "eggs",
+      "label": "Eggs (Grade A large)",
+      "unit": "per dozen",
+      "frequency": "monthly",
+      "source": "BLS via FRED",
+      "points": [
+        {
+          "date": "2020-01-01",
+          "value": 1.5
+        },
+        {
+          "date": "2020-07-01",
+          "value": 1.5
+        },
+        {
+          "date": "2021-01-01",
+          "value": 1.47
+        },
+        {
+          "date": "2021-07-01",
+          "value": 1.62
+        },
+        {
+          "date": "2022-01-01",
+          "value": 1.93
+        },
+        {
+          "date": "2022-07-01",
+          "value": 2.94
+        },
+        {
+          "date": "2023-01-01",
+          "value": 4.82
+        },
+        {
+          "date": "2023-07-01",
+          "value": 2.09
+        },
+        {
+          "date": "2024-01-01",
+          "value": 2.52
+        },
+        {
+          "date": "2024-07-01",
+          "value": 3.08
+        },
+        {
+          "date": "2025-01-01",
+          "value": 4.95
+        },
+        {
+          "date": "2025-03-01",
+          "value": 6.23
+        },
+        {
+          "date": "2025-07-01",
+          "value": 3.6
+        }
+      ]
+    },
+    {
+      "id": "tomatoes",
+      "label": "Tomatoes (field grown)",
+      "unit": "per lb",
+      "frequency": "monthly",
+      "source": "BLS via FRED",
+      "points": [
+        {
+          "date": "2020-01-01",
+          "value": 1.4
+        },
+        {
+          "date": "2021-01-01",
+          "value": 1.44
+        },
+        {
+          "date": "2022-01-01",
+          "value": 1.52
+        },
+        {
+          "date": "2023-01-01",
+          "value": 1.86
+        },
+        {
+          "date": "2024-01-01",
+          "value": 1.8
+        },
+        {
+          "date": "2025-01-01",
+          "value": 1.9
+        },
+        {
+          "date": "2025-07-01",
+          "value": 1.95
+        }
+      ]
+    },
+    {
+      "id": "cheese",
+      "label": "Cheddar cheese",
+      "unit": "per lb",
+      "frequency": "monthly",
+      "source": "BLS via FRED",
+      "points": [
+        {
+          "date": "2020-01-01",
+          "value": 5.5
+        },
+        {
+          "date": "2021-01-01",
+          "value": 5.6
+        },
+        {
+          "date": "2022-01-01",
+          "value": 5.9
+        },
+        {
+          "date": "2023-01-01",
+          "value": 6.5
+        },
+        {
+          "date": "2024-01-01",
+          "value": 6.4
+        },
+        {
+          "date": "2025-01-01",
+          "value": 6.5
+        },
+        {
+          "date": "2025-07-01",
+          "value": 6.6
+        }
+      ]
+    },
+    {
+      "id": "ground-beef",
+      "label": "Ground beef (100%)",
+      "unit": "per lb",
+      "frequency": "monthly",
+      "source": "BLS via FRED",
+      "points": [
+        {
+          "date": "2020-01-01",
+          "value": 3.8
+        },
+        {
+          "date": "2021-01-01",
+          "value": 4.0
+        },
+        {
+          "date": "2022-01-01",
+          "value": 4.4
+        },
+        {
+          "date": "2023-01-01",
+          "value": 4.9
+        },
+        {
+          "date": "2024-01-01",
+          "value": 5.3
+        },
+        {
+          "date": "2025-01-01",
+          "value": 5.8
+        },
+        {
+          "date": "2025-07-01",
+          "value": 6.1
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "label": "Gasoline (regular)",
+      "unit": "per gallon",
+      "frequency": "weekly",
+      "source": "EIA via FRED",
+      "points": [
+        {
+          "date": "2020-01-01",
+          "value": 2.58
+        },
+        {
+          "date": "2020-04-01",
+          "value": 1.8
+        },
+        {
+          "date": "2021-01-01",
+          "value": 2.4
+        },
+        {
+          "date": "2021-07-01",
+          "value": 3.15
+        },
+        {
+          "date": "2022-01-01",
+          "value": 3.3
+        },
+        {
+          "date": "2022-06-01",
+          "value": 5.0
+        },
+        {
+          "date": "2023-01-01",
+          "value": 3.4
+        },
+        {
+          "date": "2024-01-01",
+          "value": 3.1
+        },
+        {
+          "date": "2025-01-01",
+          "value": 3.1
+        },
+        {
+          "date": "2025-07-01",
+          "value": 3.15
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  { "id": "election-2020", "date": "2020-11-03", "title": "US presidential election", "category": "election", "sourceUrl": "https://www.archives.gov/electoral-college/2020" },
+  { "id": "election-2024", "date": "2024-11-05", "title": "US presidential election", "category": "election", "sourceUrl": "https://www.archives.gov/electoral-college/2024" },
+  { "id": "tariff-2025-04-02", "date": "2025-04-02", "title": "Tariff announcement", "category": "tariff", "sourceUrl": "" },
+  { "id": "iran-war-start", "date": "2026-02-28", "title": "Iran war begins", "category": "conflict", "sourceUrl": "https://www.aljazeera.com/amp/news/2026/2/28/us-israel-bomb-iran-a-timeline-of-talks-and-threats-leading-up-to-attacks" }
+]

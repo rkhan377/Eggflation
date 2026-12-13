@@ -1,0 +1,30 @@
+:root {
+  --bg: #fafaf7; --fg: #1d1d1b; --mut: #6b6b66; --line: #dcdcd4; --card: #fff;
+  --c1: #d9a300; --c2: #c8402f; --c3: #e07b00; --c4: #7a4a2b; --c5: #2a6fb0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --fg: #eeeee9; --mut: #9a9a93; --line: #34342f; --card: #222220;
+    --c1: #f2c230; --c2: #ef6a58; --c3: #f19a3a; --c4: #b98562; --c5: #5aa2ea;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+.sub { color: var(--mut); margin: 0 0 14px; }
+.note { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--mut); margin-bottom: 14px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+button[aria-pressed='true'] { border-color: var(--fg); font-weight: 600; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.chart-wrap { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+svg { display: block; width: 100%; height: auto; }
+.grid line { stroke: var(--line); }
+.grid text, .axis { fill: var(--mut); font-size: 11px; }
+.pin { cursor: pointer; }
+.pin line { stroke: var(--fg); opacity: 0.55; }
+.pin circle { fill: var(--fg); }
+.tip { position: absolute; top: 8px; right: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 240px; }
+footer { color: var(--mut); font-size: 12px; margin-top: 12px; }
+a { color: inherit; }
