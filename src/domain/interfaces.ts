@@ -1,8 +1,8 @@
 import type { PricePoint, Pin, SeriesFile } from './types';
 
-/** Fetches raw observations for one external series (used by ingest script). */
+/** Fetches raw observations for external series (used by the ingest script). One call, many series. */
 export interface PriceProvider {
-  fetch(externalId: string, startDate: string): Promise<PricePoint[]>;
+  fetchMany(seriesIds: string[], startYear: number, endYear: number): Promise<Record<string, PricePoint[]>>;
 }
 
 /** Narrow read interfaces so UI code never sees ingestion concerns. */

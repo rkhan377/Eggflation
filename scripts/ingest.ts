@@ -1,21 +1,26 @@
-// Usage: FRED_API_KEY=... npm run ingest
+// Usage: npm run ingest            (no key: BLS v1 limits)
+//        BLS_API_KEY=... npm run ingest   (v2 limits; free key at https://data.bls.gov/registrationEngine/)
 import { writeFile, mkdir } from 'node:fs/promises';
-import { SERIES_CONFIG, START_DATE } from '../src/config/series.config';
-import { FredProvider } from '../src/data/providers/fredProvider';
+import { SERIES_CONFIG, START_YEAR } from '../src/config/series.config';
+import { BlsProvider } from '../src/data/providers/blsProvider';
 import type { Series, SeriesFile } from '../src/domain/types';
 
 async function main() {
-  const key = process.env.FRED_API_KEY;
-  if (!key) throw new Error('Set FRED_API_KEY (see .env.example)');
-  const provider = new FredProvider(key);
+  const provider = new BlsProvider(process.env.BLS_API_KEY);
+  const endYear = new Date().getUTCFullYear();
+  const byId = await provider.fetchMany(
+    SERIES_CONFIG.map((c) => c.externalId),
+    START_YEAR,
+    endYear,
+  );
 
-  const series: Series[] = [];
-  for (const cfg of SERIES_CONFIG) {
-    const points = await provider.fetch(cfg.externalId, START_DATE);
+  const series: Series[] = SERIES_CONFIG.map((cfg) => {
+    const points = byId[cfg.externalId] ?? [];
+    if (points.length === 0) throw new Error(`No data returned for ${cfg.id} (${cfg.externalId}); check the series id`);
+    console.log(`${cfg.id}: ${points.length} points, latest ${points[points.length - 1].date}`);
     const { externalId: _e, color: _c, ...meta } = cfg;
-    series.push({ ...meta, points });
-    console.log(`${cfg.id}: ${points.length} points`);
-  }
+    return { ...meta, points };
+  });
 
   const out: SeriesFile = { generatedAt: new Date().toISOString(), preview: false, series };
   await mkdir('public/data', { recursive: true });

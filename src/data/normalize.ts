@@ -1,15 +1,25 @@
 import type { PricePoint } from '../domain/types';
 
-export interface FredObservation {
-  date: string;
-  value: string; // "." means missing
+/** One row of a BLS Public Data API response (values arrive as strings). */
+export interface BlsDatum {
+  year: string;
+  period: string; // "M01".."M12", or "M13" = annual average
+  value: string; // "-" when not available
 }
 
-/** Drops missing observations (shown as gaps, never interpolated) and rounds to cents. */
-export function normalizeFredObservations(obs: FredObservation[]): PricePoint[] {
-  return obs
-    .filter((o) => o.value !== '.' && Number.isFinite(Number(o.value)))
-    .map((o) => ({ date: o.date, value: Math.round(Number(o.value) * 100) / 100 }))
+/**
+ * Converts BLS rows to points dated the 1st of each month.
+ * - skips annual averages (M13)
+ * - skips missing values (shown as gaps, never interpolated)
+ * - rounds to cents for display (BLS publishes three decimals)
+ */
+export function normalizeBlsData(rows: BlsDatum[]): PricePoint[] {
+  return rows
+    .filter((r) => /^M(0[1-9]|1[0-2])$/.test(r.period) && Number.isFinite(Number(r.value)))
+    .map((r) => ({
+      date: `${r.year}-${r.period.slice(1)}-01`,
+      value: Math.round(Number(r.value) * 100) / 100,
+    }))
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 

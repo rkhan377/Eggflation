@@ -8,13 +8,15 @@ export interface PricePoint {
 export interface Series {
   id: SeriesId;
   label: string;
-  unit: string; // "per dozen", "per lb", "per gallon"
+  symbol: string; // ticker symbol, e.g. EGGS
+  unit: string; // "per dozen"
+  perUnit: string; // short form shown next to prices: "doz", "lb", "gal"
   frequency: 'monthly' | 'weekly';
   source: string;
   points: PricePoint[];
 }
 
-export type PinCategory = 'election' | 'conflict' | 'tariff';
+export type PinCategory = 'election' | 'conflict' | 'tariff' | 'custom';
 
 export interface Pin {
   id: string;
@@ -30,4 +32,8 @@ export interface SeriesFile {
   series: Series[];
 }
 
-export type ValueMode = 'indexed' | 'actual';
+/** What the side panel is showing. */
+export type Selection =
+  | { kind: 'pin'; pin: Pin } // a built-in event or a saved custom date
+  | { kind: 'point'; date: string } // an unsaved date clicked on the chart
+  | { kind: 'range'; a: number; b: number | null }; // start/end comparison; null end = latest reading
